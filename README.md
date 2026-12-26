@@ -6,12 +6,15 @@ Inspired by GitHub activities I made an app to track my fitness progress using R
 
 
 |---------------|-------------------|
-| ![](assets/screenshots/home.png) | ![](assets/screenshots/workoutLog.png) |
+| ![](assets/screenshots/home.png) | ![](assets/screenshots/workout_log.png) |
 |---------------|-------------------|
-| ![](assets/screenshots/logWorkout.png) | ![](assets/screenshots/sessionModal.png) |
+| ![](assets/screenshots/workout_log_session.png) | ![](assets/screenshots/workout_log_save.png) |
 |---------------|-------------------|
-| ![](assets/screenshots/importExport.png) | ![](assets/screenshots/language.png) |
-
+| ![](assets/screenshots/workout_log.png) | ![](assets/screenshots/menu.png) |
+|---------------|-------------------|
+| ![](assets/screenshots/add_session.png) | ![](assets/screenshots/edit_session.png) |
+|---------------|-------------------|
+| ![](assets/screenshots/import_export.png) | ![](assets/screenshots/language.png) |
 
 ## License
 
