@@ -66,7 +66,7 @@ export function useImport({ showAlert, t, router, db }: useImportProps) {
             console.error(err)
             showAlert(
                 t('importExport.error.filePicker.title'),
-                t('importExport.error.filePicker.messsage'),
+                t('importExport.error.filePicker.message'),
                 'error'
             )
         } finally {
@@ -81,3 +81,4 @@ export function useImport({ showAlert, t, router, db }: useImportProps) {
         importFile,
     }
 }
+2
