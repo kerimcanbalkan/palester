@@ -2,6 +2,7 @@ import CustomText from '@/components/CustomText'
 import { useSQLiteContext } from 'expo-sqlite'
 import {
     View,
+    ScrollView,
     StyleSheet,
     ViewStyle,
     useColorScheme,
@@ -57,52 +58,58 @@ export default function ImportExport() {
 
     return (
         <View style={styles.container}>
-            <View style={styles.importContainer}>
-                <CustomText style={styles.header}>
-                    {t('importExport.importTitle')}
-                </CustomText>
-                <View style={styles.pickerContainer}>
-                    <CustomButton
-                        text={t('importExport.pickFile')}
-                        size={12}
-                        onPress={async () => {
-                            await pickFile()
-                        }}
-                    />
-                    <CustomText style={styles.fileName}>
-                        {importFile ? importFile.name : ' '}
+            <ScrollView contentContainerStyle={styles.content}>
+                <View style={styles.card}>
+                    <CustomText style={styles.header}>
+                        {t('importExport.importTitle')}
                     </CustomText>
-                </View>
-                <CustomButton
-                    text={t('importExport.importButton')}
-                    size={20}
-                    disabled={!importFile}
-                    onPress={() => setImportModal(true)}
-                />
-            </View>
-            <View style={styles.importContainer}>
-                <CustomText style={styles.header}>
-                    {t('importExport.exportTitle')}
-                </CustomText>
-                <View style={styles.pickerContainer}>
+                    <View style={styles.divider} />
+                    <View style={styles.field}>
+                        <CustomText style={styles.fileName}>
+                            {importFile ? importFile.name : '—'}
+                        </CustomText>
+                        <CustomButton
+                            text={t('importExport.pickFile')}
+                            size={14}
+                            onPress={async () => {
+                                await pickFile()
+                            }}
+                        />
+                    </View>
                     <CustomButton
-                        text={t('importExport.pickDirectory')}
-                        size={12}
-                        onPress={async () => {
-                            await pickDirectory()
-                        }}
+                        text={t('importExport.importButton')}
+                        size={18}
+                        disabled={!importFile}
+                        onPress={() => setImportModal(true)}
                     />
-                    <CustomText style={styles.fileName}>
-                        {exportDirectory ? exportDirectory.name : ' '}
-                    </CustomText>
                 </View>
-                <CustomButton
-                    text={t('importExport.exportButton')}
-                    size={20}
-                    onPress={() => setExportModal(true)}
-                    disabled={!exportDirectory}
-                />
-            </View>
+
+                <View style={styles.card}>
+                    <CustomText style={styles.header}>
+                        {t('importExport.exportTitle')}
+                    </CustomText>
+                    <View style={styles.divider} />
+                    <View style={styles.field}>
+                        <CustomText style={styles.fileName}>
+                            {exportDirectory ? exportDirectory.name : '—'}
+                        </CustomText>
+                        <CustomButton
+                            text={t('importExport.pickDirectory')}
+                            size={14}
+                            onPress={async () => {
+                                await pickDirectory()
+                            }}
+                        />
+                    </View>
+                    <CustomButton
+                        text={t('importExport.exportButton')}
+                        size={18}
+                        disabled={!exportDirectory}
+                        onPress={() => setExportModal(true)}
+                    />
+                </View>
+            </ScrollView>
+
             <CustomModal
                 dialog={t('importExport.exportDialog')}
                 onConfirm={exportBackup}
@@ -120,34 +127,61 @@ export default function ImportExport() {
 }
 
 function themedStyles(colors: colorType) {
+    // Neutral translucent gray, so it works on both light and dark backgrounds
+    const border = 'rgba(128, 128, 128, 0.3)'
+
     return StyleSheet.create({
         container: {
             flex: 1,
-            alignItems: 'center',
-            justifyContent: 'space-evenly',
             backgroundColor: colors.bg,
         } as ViewStyle,
 
-        importContainer: {
-            width: '100%',
-            alignItems: 'center',
+        content: {
+            flexGrow: 1,
             justifyContent: 'center',
-            gap: 6,
+            padding: 20,
+            gap: 20,
         } as ViewStyle,
 
-        pickerContainer: {
+        card: {
+            width: '100%',
+            maxWidth: 480,
+            alignSelf: 'center',
             alignItems: 'center',
-            justifyContent: 'center',
+            padding: 20,
+            gap: 16,
+            borderWidth: 1,
+            borderColor: border,
+            borderRadius: 16,
         } as ViewStyle,
 
         header: {
-            fontSize: 24,
-            padding: 10,
+            fontSize: 20,
+            fontWeight: '600',
+            textAlign: 'center',
         } as TextStyle,
 
+        divider: {
+            alignSelf: 'stretch',
+            height: StyleSheet.hairlineWidth,
+            backgroundColor: border,
+        } as ViewStyle,
+
+        field: {
+            alignSelf: 'stretch',
+            alignItems: 'center',
+            padding: 14,
+            gap: 10,
+            borderWidth: 1,
+            borderStyle: 'dashed',
+            borderColor: border,
+            borderRadius: 12,
+        } as ViewStyle,
+
         fileName: {
-            fontSize: 10,
-            overflow: 'scroll',
-        },
+            fontSize: 13,
+            opacity: 0.7,
+            textAlign: 'center',
+        } as TextStyle,
     })
 }
