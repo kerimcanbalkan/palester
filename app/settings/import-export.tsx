@@ -127,7 +127,6 @@ export default function ImportExport() {
 }
 
 function themedStyles(colors: colorType) {
-    // Neutral translucent gray, so it works on both light and dark backgrounds
     const border = 'rgba(128, 128, 128, 0.3)'
 
     return StyleSheet.create({
